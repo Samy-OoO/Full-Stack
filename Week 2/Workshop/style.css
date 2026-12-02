@@ -1,0 +1,721 @@
+/* ==========================================================
+   StudyHub: Silk Obsidian design (soft clay surfaces + obsidian accents)
+   ========================================================== */
+
+/* ========== 1. VARIABLES AND RESET ========== */
+:root {
+  --canvas: #e8eaf0;          /* the "clay": every raised element uses this same colour */
+  --ink: #09090b;             /* obsidian: headings, dark buttons */
+  --ink-2: #18181b;           /* obsidian hover / badges */
+  --ink-3: #27272a;           /* obsidian outline, body text */
+  --text-soft: #4b4b55;       /* secondary text (still readable on the clay) */
+  --indigo: #6366f1;          /* focus rings and highlights */
+  --indigo-deep: #4648d4;     /* indigo for text links (passes contrast on the clay) */
+
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --pill: 9999px;
+
+  /* Light comes from the top left */
+  --raised: 6px 6px 14px rgba(184, 186, 194, 0.7), -6px -6px 14px rgba(255, 255, 255, 0.85);
+  --raised-hover: 9px 9px 18px rgba(184, 186, 194, 0.8), -9px -9px 18px rgba(255, 255, 255, 0.95);
+  --inset: inset 4px 4px 8px rgba(184, 186, 194, 0.65), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  --obsidian-shadow: 0 10px 25px -4px rgba(9, 9, 11, 0.35), 0 4px 10px -2px rgba(9, 9, 11, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  background: var(--canvas);
+  color: var(--ink-3);
+}
+
+img, video, audio {
+  max-width: 100%;
+  display: block;
+}
+img {
+  height: auto;
+}
+
+/* ========== 2. TYPOGRAPHY AND LINKS ========== */
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+p { margin-bottom: 0.85rem; }
+
+ul, ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+li + li { margin-top: 0.35rem; }
+
+a { color: var(--indigo-deep); }
+a:hover { color: var(--ink); }
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+/* ========== 3. BUTTONS (shared) ========== */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: var(--pill);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Obsidian: a crisp dark shape floating above the clay */
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+  outline: 1px solid var(--ink-3);
+  box-shadow: var(--obsidian-shadow);
+}
+.btn-dark:hover {
+  background: var(--ink-2);
+  color: #fff;
+}
+
+/* Raised clay button; pressed = inset */
+.btn-raised {
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: var(--raised);
+}
+.btn-raised:hover {
+  color: var(--indigo-deep);
+  box-shadow: var(--raised-hover);
+}
+.btn-raised:active {
+  box-shadow: var(--inset);
+}
+
+/* ========== 4. HEADER + NAVIGATION (FLEXBOX) ========== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+}
+
+.header-inner {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  background: rgba(232, 234, 240, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--pill);
+  box-shadow: var(--raised);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--obsidian-shadow);
+}
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem;
+}
+nav li + li { margin-top: 0; }
+
+nav a {
+  display: block;
+  color: var(--ink-3);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--pill);
+  transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+nav a:hover {
+  color: var(--indigo-deep);
+  box-shadow: var(--inset);          /* the link looks pressed into the clay */
+}
+
+/* ========== 5. HERO ========== */
+.hero {
+  padding: 2.5rem 0 1.5rem;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+.hero-text p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 34rem;
+  margin: 1.25rem 0 1.75rem;
+  color: var(--text-soft);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Obsidian command card holding the PHP-generated numbers */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: var(--ink);
+  outline: 1px solid var(--ink-3);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--obsidian-shadow);
+  color: #f4f4f5;
+}
+.stats dd {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.stats dt {
+  order: 2;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #c7c4d7;
+}
+.stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* ========== 6. PAGE LAYOUT (CSS GRID) ========== */
+.page-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem;
+  align-items: start;
+}
+
+main section,
+aside section {
+  background: var(--canvas);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--raised);
+  scroll-margin-top: 6rem;
+}
+main section + section {
+  margin-top: 2rem;
+}
+
+aside {
+  display: grid;
+  gap: 1.5rem;
+}
+aside h2 {
+  font-size: 1.2rem;
+}
+aside ul {
+  padding-left: 1.1rem;
+}
+
+.total {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--inset);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ========== 7. FILTER BAR (inset select) ========== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 0.75rem;
+}
+.filter-bar label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+select {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 11rem;
+  padding: 0.7rem 2.5rem 0.7rem 1.1rem;
+  border: 0;
+  border-radius: var(--pill);
+  background-color: var(--canvas);
+  box-shadow: var(--inset);          /* carved into the surface */
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2309090b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.result-count {
+  font-size: 0.875rem;
+  color: var(--text-soft);
+  margin-bottom: 1.25rem;
+}
+
+/* ========== 8. CARDS (FLEXBOX) ========== */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--canvas);
+  border-radius: var(--radius);
+  padding: 1rem 1rem 1.25rem;
+  box-shadow: var(--raised);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover {
+  box-shadow: var(--raised-hover);
+}
+
+.card-media {
+  position: relative;
+}
+.card-media img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: var(--canvas);
+  box-shadow: var(--inset);
+}
+
+/* Obsidian status badge */
+.badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--pill);
+  background: var(--ink-2);
+  outline: 1px solid var(--ink-3);
+  color: var(--canvas);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.card h3, .card p, .card .chips {
+  margin: 0 0.25rem;
+}
+.card h3 { margin-top: 0.5rem; }
+.card p { font-size: 0.9rem; margin-bottom: 0; }
+
+/* Detail list shown as small inset chips */
+.chips {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chips li {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--inset);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.card-footer {
+  margin: auto 0.25rem 0;
+  padding-top: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.duration {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+
+/* ========== 9. PANELS (tutorials) ========== */
+.panel {
+  background: var(--canvas);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--inset);
+}
+#tutorials .panel + .panel {
+  margin-top: 1.25rem;
+}
+#tutorials h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* Learning path: numbered steps joined by a vertical line */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  margin: 0;
+}
+.steps li:last-child {
+  padding-bottom: 0;
+}
+.steps li::before {
+  content: counter(step);
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: var(--obsidian-shadow);
+}
+/* The line between one circle and the next (not after the last step) */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.95rem - 1px);   /* centre of the 1.9rem circle */
+  top: 2.2rem;
+  bottom: 0.3rem;
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(39, 39, 42, 0.2);
+}
+
+.step-body {
+  flex: 1;
+}
+.step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+.step-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+.step-time {
+  padding: 0.1rem 0.65rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--inset);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.step-text {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* Resources: small raised link cards */
+.resources {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.resources li {
+  margin: 0;
+}
+.resource {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--canvas);
+  box-shadow: var(--raised);
+  text-decoration: none;
+  color: var(--ink-3);
+  transition: box-shadow 0.25s ease;
+}
+.resource:hover {
+  color: var(--ink-3);
+  box-shadow: var(--raised-hover);
+}
+.resource-type {
+  align-self: flex-start;
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--pill);
+  background: var(--ink-2);
+  outline: 1px solid var(--ink-3);
+  color: var(--canvas);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.resource-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.resource:hover .resource-name {
+  color: var(--indigo-deep);
+}
+.resource-desc {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ========== 10. MEDIA SECTION (lives in the sidebar) ========== */
+figure {
+  margin-bottom: 1.25rem;
+}
+figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  box-shadow: var(--inset);
+}
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.media-item + .media-item {
+  margin-top: 1.25rem;
+}
+aside h3 {
+  font-size: 0.95rem;
+}
+aside .media-item p {
+  font-size: 0.85rem;
+}
+video, audio {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+video {
+  background: var(--ink);
+  aspect-ratio: 16 / 9;
+}
+
+/* ========== 11. FOOTER ========== */
+footer {
+  width: calc(100% - 2rem);
+  max-width: 1168px;
+  margin: 1rem auto 2rem;
+  padding: 1.75rem 1rem;
+  background: var(--ink);
+  outline: 1px solid var(--ink-3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--obsidian-shadow);
+  color: #e8eaf0;
+  text-align: center;
+}
+footer p {
+  margin: 0.25rem 0;
+}
+footer a {
+  color: #c0c1ff;
+}
+footer a:hover {
+  color: #fff;
+}
+
+/* ========== 12. RESPONSIVE DESIGN (keep these LAST) ========== */
+
+/* Tablet: 1024px and below */
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .page-layout {
+    grid-template-columns: 1fr;       /* sidebar drops below the main content */
+  }
+  aside {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #media {
+    grid-column: 1 / -1;              /* the media block gets the full row */
+  }
+}
+
+/* Mobile: 640px and below */
+@media (max-width: 640px) {
+  header {
+    position: static;                 /* a tall wrapped nav shouldn't stick */
+    padding: 0.5rem;
+  }
+  .header-inner {
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+  }
+  nav ul {
+    justify-content: flex-start;
+  }
+  nav a {
+    padding: 0.45rem 0.8rem;
+  }
+
+  .hero {
+    padding-top: 1.5rem;
+  }
+  .stats {
+    padding: 1.25rem 1rem;
+  }
+  .stats dd {
+    font-size: 1.9rem;
+  }
+
+  main section,
+  aside section {
+    padding: 1.25rem;
+  }
+
+  .filter-bar select,
+  .filter-bar .btn {
+    width: 100%;
+  }
+
+  .card {
+    flex-basis: 100%;                 /* one card per row */
+  }
+
+  aside {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
