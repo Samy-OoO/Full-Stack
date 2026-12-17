@@ -736,3 +736,108 @@ footer a:hover {
   box-shadow: var(--inset);
 }
 .errors { color: #a40000; margin-top: 1rem; }
+
+/* ========== SEARCH BAR, FILE INPUT, LINK BUTTONS, PAGINATION (Part 2) ========== */
+
+/* search box: carved into the clay, same as the select next to it */
+.filter-bar input[type="search"] {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1 1 14rem;
+  max-width: 22rem;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: var(--pill);
+  background-color: var(--canvas);
+  box-shadow: var(--inset);
+}
+.filter-bar input[type="search"]::placeholder { color: var(--text-soft); }
+.filter-bar input[type="search"]:focus-visible,
+.course-form input[type="file"]:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+/* choose file: a raised button inside the carved field */
+.course-form input[type="file"] {
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--pill);
+  font-weight: 600;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.course-form input[type="file"]::file-selector-button {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-right: 0.9rem;
+  padding: 0.5rem 1.2rem;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: var(--raised);
+  cursor: pointer;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+.course-form input[type="file"]::file-selector-button:hover {
+  color: var(--indigo-deep);
+  box-shadow: var(--raised-hover);
+}
+
+/* Edit, Delete and Reset links: raised pill buttons */
+.card-actions a,
+.filter-bar > a,
+.course-form > a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--pill);
+  background: var(--canvas);
+  box-shadow: var(--raised);
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+.filter-bar > a,
+.course-form > a { font-size: 0.875rem; padding: 0.7rem 1.4rem; }
+.course-form > a { text-align: center; }  /* Cancel: same width as the submit button */
+.card-actions a:hover,
+.filter-bar > a:hover,
+.course-form > a:hover {
+  color: var(--indigo-deep);
+  box-shadow: var(--raised-hover);
+}
+.card-actions a[href^="delete"]:hover { color: #a40000; }
+.card-actions a:active,
+.filter-bar > a:active,
+.course-form > a:active { box-shadow: var(--inset); }
+
+/* pagination: centred row of raised round buttons */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+.pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: var(--pill);
+  background: var(--canvas);
+  box-shadow: var(--raised);
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+.pagination a:hover { color: var(--indigo-deep); box-shadow: var(--raised-hover); }
+.pagination a:active { box-shadow: var(--inset); }
+
+@media (max-width: 640px) {
+  .filter-bar input[type="search"],
+  .filter-bar > a { width: 100%; max-width: none; }
+}

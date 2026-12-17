@@ -6,7 +6,7 @@
   </ul>
 <?php endif; ?>
 
-<form class="course-form" method="post">
+<form class="course-form" method="post" enctype="multipart/form-data">
   <label for="title">Title</label>
   <input type="text" id="title" name="title" value='<?= e($course["title"]) ?>'>
 
@@ -29,6 +29,9 @@
 
   <label for="link">Link (optional)</label>
   <input type="text" id="link" name="link" value='<?= e($course["link"]) ?>'>
+
+  <label for="file">Image (JPG, PNG or WEBP, maximum 2 MB)</label>
+  <input type="file" id="file" name="file" accept="image/jpeg,image/png,image/webp">
 
   <button class="btn btn-dark" type="submit"><?= e($buttonText) ?></button>
   <a href="index.php">Cancel</a>

@@ -30,22 +30,46 @@ $resources = $stmt->fetchAll();
 
 $levels = ["Beginner", "Intermediate", "Advanced"];
 
-$levelOptions = [
-    "All" => "All levels",
-    "Beginner" => "Beginner",
-    "Intermediate" => "Intermediate",
-    "Advanced" => "Advanced"
-];
+// 4. Search, filter and pagination for the Featured Courses grid
+$search  = trim($_GET["q"] ?? "");
+$filter  = trim($_GET["filter"] ?? "");
+$page    = max(1, (int) ($_GET["page"] ?? 1));
+$perPage = 10;
 
-$selectedLevel = $_GET["level"] ?? "All";
+$where  = [];
+$params = [];
 
-if (!in_array($selectedLevel, $levels, true)) {
-    $selectedLevel = "All";
+if ($search !== "") {
+    $where[] = "c.Title LIKE :search";
+    $params["search"] = "%" . $search . "%";
+}
+if ($filter !== "") {
+    $where[] = "l.LevelName = :filter";
+    $params["filter"] = $filter;
 }
 
-$visibleCourses = $selectedLevel === "All"
-    ? $courses
-    : getCoursesByLevel($courses, $selectedLevel);
+$whereSql = $where ? " WHERE " . implode(" AND ", $where) : "";
+$fromSql  = " FROM Course c INNER JOIN Level l ON l.LevelID = c.LevelID";
+
+$count = $pdo->prepare("SELECT COUNT(*)" . $fromSql . $whereSql);
+$count->execute($params);
+$totalRecords = (int) $count->fetchColumn();
+$totalPages   = max(1, (int) ceil($totalRecords / $perPage));
+$page         = min($page, $totalPages);
+$offset       = ($page - 1) * $perPage;
+
+$sql = "SELECT c.CourseID, c.Title, c.Description, c.ImagePath, c.ImageAlt,
+               c.DurationWeeks, c.ModuleCount, c.Link, l.LevelName"
+     . $fromSql . $whereSql
+     . " ORDER BY c.CourseID DESC LIMIT :limit OFFSET :offset";
+$stmt = $pdo->prepare($sql);
+foreach ($params as $key => $value) {
+    $stmt->bindValue(":" . $key, $value);
+}
+$stmt->bindValue(":limit", $perPage, PDO::PARAM_INT);
+$stmt->bindValue(":offset", $offset, PDO::PARAM_INT);
+$stmt->execute();
+$rows = $stmt->fetchAll();
 
 $beginnerCourses = getCoursesByLevel($courses, "Beginner");   // array_filter
 $courseSummaries = getCourseSummaries($courses);              // array_map
@@ -127,38 +151,48 @@ $pathWeeks = getPathWeeks($learningPath);                     // array_column + 
         <h2>Featured Courses</h2>
         <p>Pick a course to start building your skills. Every course includes notes, exercises, and a final project.</p>
 
-        <form class="filter-bar" method="get" action="#courses">
-          <label for="level">Level</label>
-          <select id="level" name="level" onchange="this.form.submit()">
-            <?php foreach ($levelOptions as $value => $label): ?>
-              <?php if ($selectedLevel === $value): ?>
-                <option value="<?= e($value) ?>" selected><?= e($label) ?></option>
-              <?php else: ?>
-                <option value="<?= e($value) ?>"><?= e($label) ?></option>
-              <?php endif; ?>
+        <form class="filter-bar" method="get" action="index.php">
+          <input type="search" name="q" placeholder="Search"
+                 value="<?= e($search) ?>">
+          <select name="filter">
+            <option value="">All</option>
+            <?php foreach ($levels as $level): ?>
+              <option value="<?= e($level) ?>" <?= $filter === $level ? "selected" : "" ?>><?= e($level) ?></option>
             <?php endforeach; ?>
           </select>
-          <button class="btn btn-dark" type="submit">Apply filter</button>
-          <?php if ($selectedLevel !== "All"): ?>
-            <a class="btn btn-raised" href="index.php#courses">Clear filter</a>
-          <?php endif; ?>
+          <button class="btn btn-dark" type="submit">Search</button>
+          <a href="index.php">Reset</a>
         </form>
 
         <p class="result-count" role="status">
-          Showing <?= count($visibleCourses) ?> of <?= count($courses) ?> courses<?= $selectedLevel !== "All" ? " at " . e($selectedLevel) . " level" : "" ?>.
+          Showing <?= count($rows) ?> of <?= $totalRecords ?> courses.
         </p>
 
-        <?php if (empty($courses)): ?>
+        <?php if (!$rows): ?>
           <p>No records found.</p>
-        <?php elseif (empty($visibleCourses)): ?>
-          <p>No courses match this level yet. Choose another level or clear the filter.</p>
-        <?php else: ?>
-          <div class="card-grid">
-            <?php foreach ($visibleCourses as $course): ?>
-              <?php require "course-card.php"; ?>
-            <?php endforeach; ?>
-          </div>
         <?php endif; ?>
+
+        <div class="card-grid">
+          <?php foreach ($rows as $course): ?>
+            <?php require "course-card.php"; ?>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="pagination">
+          <?php
+          for ($i = 1; $i <= $totalPages; $i++) {
+              $linkParams = ["page" => $i];
+              if ($search !== "") {
+                  $linkParams["q"] = $search;
+              }
+              if ($filter !== "") {
+                  $linkParams["filter"] = $filter;
+              }
+              $url = "index.php?" . http_build_query($linkParams);
+              echo '<a href="' . e($url) . '">' . $i . '</a> ';
+          }
+          ?>
+        </div>
       </section>
 
       <!-- BEGINNER COURSES: the same cards, but only the ones array_filter keeps -->
